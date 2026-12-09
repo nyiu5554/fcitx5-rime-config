@@ -1,0 +1,22 @@
+patch:
+  # 五笔码表本身是简体，增加「简 -> 繁」输出开关，默认开启（繁體）
+  "switches/+":
+    - name: traditionalization
+      states: [简体, 繁體]
+      reset: 1
+
+  # 启用 OpenCC 简转繁过滤器（s2t.json）
+  "engine/filters/+":
+    - simplifier@traditionalize
+    - uniquifier
+  traditionalize:
+    option_name: traditionalization
+    opencc_config: s2t.json
+    tips: none
+
+  # 默認西文（英文）
+  "switches/@0/reset": 1
+
+  # Ctrl+Alt+J 切换简 / 繁
+  "key_binder/bindings/+":
+    - { when: always, accept: "Control+Alt+j", toggle: traditionalization }

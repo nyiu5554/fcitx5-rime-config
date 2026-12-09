@@ -1,0 +1,22 @@
+patch:
+
+  # 1. 扩充允许输入的字符集：保留雾凇默认（含大写与辅码引导符 `），再允许在拼音中直接输入指定标点
+  "speller/alphabet": "zyxwvutsrqponmlkjihgfedcbaZYXWVUTSRQPONMLKJIHGFEDCBA`.,?'!:<>\\/"
+  # 2. 触发键处理器：截获 vv 的第二个 v，把触发词从编码区拿掉并武装 AI 翻译
+  "engine/processors/@before 0": lua_processor@llm_processor
+  # 3. 将 Lua AI 脚本 (llm_translator) 插入到翻译器列表的第 0 位之前
+  "engine/translators/@before 0": lua_translator@llm_translator
+  # 4. 定义正则捕获规则：把输入当成不可分割的整体喂给 AI 脚本处理
+  "recognizer/patterns/llm_pinyin": "^[a-z][a-z.,?'!:<>/\\\\]*$"
+
+  "grammar/language": wanxiang-lts-zh-hans
+
+  # 默认输出繁體：traditionalization 开关置为「繁」
+  "switches/@2/reset": 1
+
+  # 默認西文（英文）
+  "switches/@0/reset": 1
+
+  # Ctrl+Alt+J 切换简 / 繁
+  "key_binder/bindings/+":
+    - { when: always, accept: "Control+Alt+j", toggle: traditionalization }

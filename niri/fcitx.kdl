@@ -1,0 +1,15 @@
+// fcitx5 输入法环境变量与启动器（Wayland / niri）
+//
+// 用法：把本文件复制到 ~/.config/niri/fcitx.kdl，
+// 然后在 ~/.config/niri/config.kdl 里加一行：
+//   include "fcitx.kdl"
+
+environment {
+    XMODIFIERS "@im=fcitx"
+    QT_IM_MODULES "wayland;fcitx"
+    QT_IM_MODULE "fcitx"
+    SDL_IM_MODULE "fcitx"
+}
+
+// 唯一启动器：先清掉残留实例再启动，避免多实例抢 D-Bus 导致 Rime 起不来
+spawn-sh-at-startup "~/.local/bin/fcitx-start.sh"

@@ -1,0 +1,16 @@
+patch:
+  # 显示名称改为「朙月拼音·繁體字」，与「简化字」方案并列
+  "schema/name": "朙月拼音·繁體字"
+
+  # 默认繁體：关闭 simplification（繁转简）
+  "switches/@2/reset": 0
+
+  # Ctrl+~ 选单显示更明确的「繁體 / 简体」
+  "switches/@2/states": ["繁體", "简体"]
+
+  # 默認西文（英文）
+  "switches/@0/reset": 1
+
+  # Ctrl+Alt+j 切换简 / 繁
+  "key_binder/bindings/+":
+    - { when: always, accept: "Control+Alt+j", toggle: simplification }

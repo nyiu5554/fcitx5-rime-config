@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Fcitx 5
+Comment=已改由 niri 的 spawn-at-startup 啟動，此處停用以避免重複實例
+Exec=/usr/bin/fcitx5
+Icon=fcitx
+Terminal=false
+NoDisplay=true
+Hidden=true
+X-GNOME-Autostart-enabled=false

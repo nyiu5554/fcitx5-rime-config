@@ -1,0 +1,24 @@
+patch:
+  schema_list:
+    - schema: rime_ice
+    - schema: luna_pinyin_simp
+    - schema: luna_pinyin
+    - schema: double_pinyin_flypy
+    - schema: wubi86
+    - schema: bopomofo
+  "switcher/save_options":
+    - full_shape
+    - ascii_punct
+    - simplification
+    - extended_charset
+    - zh_hant
+    - zh_hans
+    - zh_hant_tw
+    - traditionalization
+    - zh_simp
+  "menu/page_size": 6
+  # Ctrl+~ 选单直接列出每个开关，简繁项单独显示
+  "switcher/fold_options": false
+  # 用 /+ 追加，保留 default.yaml 自带的翻页、编辑按键
+  "key_binder/bindings/+":
+    - { when: always, accept: "Control+Shift+F", toggle: simplification }

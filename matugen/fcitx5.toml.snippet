@@ -1,0 +1,9 @@
+# 把下面这段合并进你的 ~/.config/matugen/config.toml
+# 作用：主题重新生成后只通知 fcitx5 重载配置，不重启输入法进程，
+#       避免打断 Rime 部署（重启会让部署卡住，导致打不出中文）。
+
+[templates.fcitx5]
+# input_path / output_path 保留你原本的值
+# input_path = '~/.config/matugen/templates/fcitx5-theme.conf'
+# output_path = '~/.local/share/fcitx5/themes/Matugen/theme.conf'
+post_hook = 'fcitx5-remote -r 2>/dev/null || true'

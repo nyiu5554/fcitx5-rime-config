@@ -1,0 +1,14 @@
+patch:
+  # 默认输出繁體：关闭 zh_simp（繁转简）开关
+  "switches/@2/reset": 0
+
+  # 选单显示更明确的「繁體 / 简体」
+  "switches/@2/states": ["繁體", "简体"]
+
+  # 默認西文（英文）
+  "switches/@0/reset": 1
+
+  # Ctrl+Alt+J 切换简 / 繁
+  # 追加在最后；Rime 对同一 when 的绑定是“后定义优先”
+  "key_binder/bindings/+":
+    - { when: always, accept: "Control+Alt+j", toggle: zh_simp }

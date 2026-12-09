@@ -1,0 +1,5 @@
+patch:
+  switches:
+    - name: simplification
+      reset: 0
+      states: [简体, 繁體]

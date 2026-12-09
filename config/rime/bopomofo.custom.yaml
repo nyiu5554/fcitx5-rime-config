@@ -1,0 +1,7 @@
+patch:
+  # 注音方案默认即為傳統漢字
+  # Ctrl+Alt+J 会在「傳統漢字 / 简化字 / 臺灣字形」三种状态间循环
+  # 默認西文（英文）
+  "switches/@0/reset": 1
+  "key_binder/bindings/+":
+    - { when: always, accept: "Control+Alt+j", toggle: zh_hans }
