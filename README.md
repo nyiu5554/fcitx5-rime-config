@@ -1,7 +1,7 @@
 # fcitx5 + Rime 输入法配置（Arch Linux / Wayland）
 
 一套开箱即用的 **fcitx5 + Rime（中州韵）** 配置，主要针对 **Arch Linux + Wayland（niri）**，
-解决「开机后 Rime 切得过去却打不出中文，重启 fcitx 才好」这类常见问题。
+ 
 
 > 配置本身跨桌面可用；只有 niri 的环境变量片段和 matugen 主题联动是可选增强。
 
@@ -13,7 +13,7 @@
   阻止 systemd xdg-autostart 再拉起第二个 fcitx5。
 - **默认西文**：所有中文方案的 `ascii_mode` 默认开启（`switches/@0/reset: 1`），
   且不写入 `save_options`，每次启动都从西文状态开始。
-- **简繁切换**：`Ctrl+Alt+J`，按方案分别绑定到 `traditionalization` / `simplification` /
+- **简繁切换**：`Ctrl+Alt+F`，按方案分别绑定到 `traditionalization` / `simplification` /
   `zh_simp` / `zh_hans`。
 - **多方案**：雾凇拼音（rime_ice）、朙月拼音（繁/简）、小鹤双拼、五笔 86、注音。
 - **主题热重载**：matugen 生成主题后执行 `fcitx5-remote -r`，
@@ -75,8 +75,8 @@ include "fcitx.kdl"
 
 | 快捷键 | 作用 |
 |---|---|
-| `Ctrl+Shift+2` | Rime 中/西模式切换（`ascii_mode`） |
-| `Ctrl+Alt+J` | 简繁切换（按当前方案） |
+ 
+| `Ctrl+Alt+F` | 简繁切换（按当前方案） |
 | `Ctrl+~` | 打开 Rime 菜单 / 切换方案 |
 | `Ctrl+Space` | fcitx 启用 / 关闭 |
 | `Shift+Space` | 向后切换输入法组 |
